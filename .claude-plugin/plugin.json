@@ -1,0 +1,10 @@
+{
+  "name": "dylan-skills",
+  "version": "0.1.0",
+  "description": "Dylan Tombs's agent skills for Claude Code. First up: dream, which consolidates and fact-checks an agent's memory and rule files against past sessions.",
+  "author": { "name": "Dylan Tombs", "url": "https://github.com/DylanTombs" },
+  "homepage": "https://github.com/DylanTombs/dylan-skills",
+  "repository": "https://github.com/DylanTombs/dylan-skills",
+  "license": "MIT",
+  "keywords": ["skills", "memory", "claude-code"]
+}

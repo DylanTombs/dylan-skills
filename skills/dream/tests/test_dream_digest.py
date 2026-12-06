@@ -1,5 +1,7 @@
+import io
 import json
 import sys
+from contextlib import redirect_stderr, redirect_stdout
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -88,6 +90,29 @@ class Mark(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = dd.write_mark(Path(tmp), datetime(2026, 12, 6, tzinfo=timezone.utc))
             self.assertIn("2026-12-06", path.read_text())
+
+
+class EndToEnd(unittest.TestCase):
+    FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+    def test_digest_shows_only_typed_messages(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            dd.print_digest(self.FIXTURES, None, 80)
+        text = out.getvalue()
+        self.assertIn("USER: add a retry to the upload step", text)
+        self.assertIn("USER: that's only for uploads", text)
+        self.assertIn("[claude, before] …Added 3 retries", text)
+        self.assertNotIn("harness noise", text)
+        self.assertNotIn("14 passed", text)
+
+    def test_main_rejects_missing_folder(self):
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(dd.main(["--dir", "/nonexistent/dream"]), 2)
+
+    def test_main_rejects_bad_date(self):
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(dd.main(["--dir", str(self.FIXTURES), "--since", "not-a-date"]), 2)
 
 
 if __name__ == "__main__":

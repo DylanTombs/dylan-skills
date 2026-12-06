@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "dylan-skills",
+  "description": "Dylan Tombs's agent skills for Claude Code.",
+  "owner": { "name": "Dylan Tombs", "url": "https://github.com/DylanTombs" },
+  "plugins": [
+    {
+      "name": "dylan-skills",
+      "source": "./",
+      "description": "The full set of skills. First up: dream (memory consolidation).",
+      "version": "0.1.0",
+      "author": { "name": "Dylan Tombs" },
+      "category": "productivity"
+    }
+  ]
+}

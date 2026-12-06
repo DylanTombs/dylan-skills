@@ -1,0 +1,6 @@
+{"type": "user", "timestamp": "2026-11-30T09:00:00Z", "message": {"content": "<system-reminder>harness noise</system-reminder>add a retry to the upload step"}}
+{"type": "assistant", "timestamp": "2026-11-30T09:01:00Z", "message": {"content": [{"type": "text", "text": "Added 3 retries with a 2s backoff, and saved a memory: always use 3 retries."}]}}
+{"type": "user", "timestamp": "2026-11-30T09:02:00Z", "message": {"content": [{"type": "tool_result", "content": "pytest: 14 passed"}]}}
+{"type": "user", "timestamp": "2026-11-30T09:05:00Z", "message": {"content": "that's only for uploads, don't make it a general rule"}}
+{"type": "assistant", "timestamp": "2026-11-30T09:06:00Z", "message": {"content": [{"type": "text", "text": "Got it, scoped the memory to the upload step."}]}}
+{"type": "user", "timestamp": "2026-12-02T14:00:00Z", "message": {"content": "from now on run the linter before every commit"}}

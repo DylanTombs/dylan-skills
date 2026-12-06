@@ -1,122 +1,75 @@
 # dylan-skills
 
-> My own set of agent skills: packaged expertise that turns a general AI agent into *my* agent.
+[![ci](https://github.com/DylanTombs/dylan-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/DylanTombs/dylan-skills/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#install)
 
-**Status:** first skill shipped (`dream`). This doc is the overview and roadmap.
+> My own agent skills for Claude Code: how I work, packaged so an agent works that way too.
 
-## What a skill is
+A skill is a folder with a `SKILL.md`: a short description that tells the agent *when* to use it, then the instructions, plus optional scripts. The agent reads only the description until a task matches, so skills cost almost no context until they're needed.
 
-A skill is a folder with a `SKILL.md` file: YAML frontmatter (a `name` and a `description` saying when to use
-it) followed by instructions, plus optional scripts, templates and reference files. The agent only reads a
-skill's description up front and loads the rest when a task matches. That means you can install dozens of
-skills without bloating the agent's context. Claude Code, the Claude apps and the API all support them, and
-the format is an open standard other agents are adopting.
+## Skills
 
-```
-skills/
-  repo-glow-up/
-    SKILL.md            # when to use + the procedure
-    templates/          # README skeleton, badge row, CI workflow
-    scripts/            # e.g. make_gif.sh
-  ...
-```
+| Skill | What it does | Run it |
+|---|---|---|
+| [**dream**](skills/dream/SKILL.md) | Consolidates and fact-checks the agent's memory, `CLAUDE.md`s, rules and skills against what you actually typed in past sessions. | `/dream` |
 
-## Why my own set
+More are on the way; see the [roadmap](docs/ROADMAP.md).
 
-Anyone can download skills. A curated set that encodes **how I work** is a portfolio piece: it shows taste,
-process, and that I understand how agents actually use context. It's also very demo-able: before/after clips
-of the same prompt with and without a skill are some of the most shareable AI content around.
+## Install
 
-## The set (v1)
-
-Grouped the way I'd present them:
-
-### Maintain
-| Skill | What it does |
-|---|---|
-| **[dream](skills/dream/SKILL.md)** | Between-sessions memory consolidation: re-reads what I actually typed in past Claude Code transcripts, then corrects, captures, merges, prunes and reconciles memories, `CLAUDE.md`s, rules and skills. Shows a plan before changing anything. |
-
-### Build
-| Skill | What it does |
-|---|---|
-| **repo-glow-up** | Turns a working repo into a showcase repo: hero image or GIF, badges, a mermaid architecture diagram, a quick start, CI, licence and credits. The procedure I followed on my own repos, written down. |
-| **tdd-loop** | Strict red → green → refactor: writes the failing test, runs it, implements, and refuses to mark work done without a passing run and coverage. |
-| **paper-to-code** | Reads an ML or maths paper and produces a minimal faithful implementation, with equations mapped to functions and tests on toy cases. |
-
-### Ship
-| Skill | What it does |
-|---|---|
-| **commit-story** | Turns a branch's diff into clean conventional commits, a PR description and a changelog entry. |
-| **launch-kit** | From a repo, drafts the launch: a LinkedIn post, an X thread, a reel script with a hook in the first 2 s, and a shot list for the demo. |
-
-### Create
-| Skill | What it does |
-|---|---|
-| **reel-script** | My short-form format: hook, setup, payoff and CTA, in my spoken voice, with on-screen text cues and timing. A public version of the one I already use. |
-| **newsletter-issue** | My weekly AI/tech newsletter template: sections, word budgets, a tip slot, subject-line rules. |
-| **chart-that-slaps** | Makes data look good: picks the right chart form, a colour-blind-safe palette and clean labels, then renders a PNG ready to post. |
-
-### Learn
-| Skill | What it does |
-|---|---|
-| **interview-coach** | Runs a timed scenario from [ai-interview-playground](https://github.com/DylanTombs/ai-interview-playground), stays quiet while I work, then scores me against the rubric. |
-| **lecture-to-flashcards** | Lecture notes or slides become spaced-repetition cards (Anki export), with maths in LaTeX. |
-
-v2 ideas: `dissertation-reviewer` (argues with my chapters), `job-app-tailor` (CV and cover letter from a job
-spec, in my writing style), `debug-detective` (a hypothesis-driven debugging log).
-
-## Quality bar: every skill ships with
-
-1. **A tight description.** It's the only part the agent sees before choosing a skill, so it must say exactly
-   when to use the skill and when not to.
-2. **Examples:** a real input → output pair in `examples/`.
-3. **An eval:** 5–10 test prompts with pass criteria, run with and without the skill. A skill that doesn't
-   beat the baseline doesn't ship. The README shows the scores.
-4. **A demo clip:** a 15-second before/after recording.
-
-## Repo layout
+**The whole set, as a plugin** (Claude Code 2.1.275+):
 
 ```
-dylan-skills/
-  skills/<name>/SKILL.md (+ templates/, scripts/, examples/)
-  evals/<name>/cases.yaml           # prompts + pass criteria
-  evals/run.py                      # runs each case with and without the skill, scores, writes results.md
-  docs/demos/                       # GIFs for the README
-  .claude-plugin/                   # so others can install the whole set as a Claude Code plugin
-  README.md                         # gallery: one card per skill with its demo GIF and eval score
+/plugin install dylan-skills --marketplace DylanTombs/dylan-skills
 ```
 
-## Install (target)
+On older versions: `/plugin marketplace add DylanTombs/dylan-skills`, then `/plugin install dylan-skills@dylan-skills`. Plugin skills are namespaced, e.g. `/dylan-skills:dream`.
+
+**One skill**, linked so `git pull` keeps it up to date:
 
 ```bash
-# Claude Code: add the repo as a plugin marketplace, then install the set
-/plugin marketplace add DylanTombs/dylan-skills
-/plugin install dylan-skills
-
-# or copy a single skill
-cp -r skills/repo-glow-up ~/.claude/skills/
+git clone https://github.com/DylanTombs/dylan-skills.git
+ln -s "$PWD/dylan-skills/skills/dream" ~/.claude/skills/dream
 ```
 
-## Milestones
+## dream
 
-0. **First skill:** `dream`, with its script and tests. ✅
-1. **Scaffold:** repo layout, the plugin manifest, one skill end to end (`repo-glow-up`) with an example and an eval.
-2. **Eval runner:** `evals/run.py` scores with vs without the skill and writes a results table.
-3. **Build and ship skills:** `tdd-loop`, `commit-story`, `launch-kit`.
-4. **Create skills:** `reel-script`, `newsletter-issue`, `chart-that-slaps` (public versions of my own).
-5. **Learn skills:** `interview-coach`, `lecture-to-flashcards`, `paper-to-code`.
-6. **Gallery README:** a card per skill with its GIF and score; tag a v1.0 release.
-7. **Launch:** use `launch-kit` on this repo itself.
+Agent memory drifts: a one-off choice gets saved as "always", a later correction never gets saved, and two files disagree. Because memory is loaded every session, every mistake in it gets repeated. `dream` is a between-sessions pass, like Anthropic's "dreaming" for agent memory:
 
-## Showcase plan
+```mermaid
+flowchart LR
+  T[Session transcripts] --> D[dream_digest.py<br/>only what you typed]
+  D --> P[Six passes<br/>correct · capture · merge<br/>prune · reconcile · tidy]
+  M[Memory + rule files] --> P
+  P --> Plan[Plan with evidence]
+  Plan -->|your OK| A[Apply + mark]
+```
 
-- **A gallery README** that reads like a product page, not a file list.
-- **"Before/after" reels:** the same prompt in two terminals, one without the skill and one with it.
-- **"My agent setup" post:** the stack, the skills, and why each exists. That's the post people bookmark.
-- **Eval scores in public:** "repo-glow-up passes 9/10 vs 3/10 without it" is more convincing than any
-  adjective.
+- **Your words are the ground truth.** Only messages you typed count. Tool output, web pages and the agent's own replies never become rules.
+- **Every change cites evidence:** a dated quote, or a file that does or doesn't exist.
+- **Nothing changes until you've seen the plan.** Open questions come as multiple choice.
+- **Safe by default.** It flags problems in user-level files (`~/.claude/…`) but only changes them if you ask, and it writes no side files.
 
-## Open questions
+See a [worked example](skills/dream/examples/README.md).
 
-- Which personal skills go public as-is, and which get a generic version (my writing style is personal)?
-- One plugin for the whole set, or one per group (build / ship / create / learn)?
+## How the skills here are built
+
+- **Descriptions say when, and when not.** The description is all the agent sees when it picks a skill.
+- **Scripts use the Python standard library only**, so there is nothing to install. They are tested on Python 3.10–3.13 in CI.
+- **Each skill ships with tests and a real example.** `scripts/validate_skills.py` checks every `SKILL.md` against the format.
+
+```
+.claude-plugin/        plugin + marketplace manifests
+skills/<name>/         SKILL.md, scripts/, tests/, examples/
+scripts/check.sh       everything CI runs
+docs/ROADMAP.md        planned skills
+```
+
+## Contributing
+
+Issues and PRs welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Run `scripts/check.sh` first.
+
+## License
+
+[MIT](LICENSE)
