@@ -1,8 +1,8 @@
-# agent-skills
+# dylan-skills
 
 > My own set of agent skills: packaged expertise that turns a general AI agent into *my* agent.
 
-**Status:** planning. This doc is the overview and roadmap.
+**Status:** first skill shipped (`dream`). This doc is the overview and roadmap.
 
 ## What a skill is
 
@@ -30,6 +30,11 @@ of the same prompt with and without a skill are some of the most shareable AI co
 ## The set (v1)
 
 Grouped the way I'd present them:
+
+### Maintain
+| Skill | What it does |
+|---|---|
+| **[dream](skills/dream/SKILL.md)** | Between-sessions memory consolidation: re-reads what I actually typed in past Claude Code transcripts, then corrects, captures, merges, prunes and reconciles memories, `CLAUDE.md`s, rules and skills. Shows a plan before changing anything. |
 
 ### Build
 | Skill | What it does |
@@ -72,7 +77,7 @@ spec, in my writing style), `debug-detective` (a hypothesis-driven debugging log
 ## Repo layout
 
 ```
-agent-skills/
+dylan-skills/
   skills/<name>/SKILL.md (+ templates/, scripts/, examples/)
   evals/<name>/cases.yaml           # prompts + pass criteria
   evals/run.py                      # runs each case with and without the skill, scores, writes results.md
@@ -85,8 +90,8 @@ agent-skills/
 
 ```bash
 # Claude Code: add the repo as a plugin marketplace, then install the set
-/plugin marketplace add DylanTombs/agent-skills
-/plugin install agent-skills
+/plugin marketplace add DylanTombs/dylan-skills
+/plugin install dylan-skills
 
 # or copy a single skill
 cp -r skills/repo-glow-up ~/.claude/skills/
@@ -94,6 +99,7 @@ cp -r skills/repo-glow-up ~/.claude/skills/
 
 ## Milestones
 
+0. **First skill:** `dream`, with its script and tests. ✅
 1. **Scaffold:** repo layout, the plugin manifest, one skill end to end (`repo-glow-up`) with an example and an eval.
 2. **Eval runner:** `evals/run.py` scores with vs without the skill and writes a results table.
 3. **Build and ship skills:** `tdd-loop`, `commit-story`, `launch-kit`.
@@ -114,4 +120,3 @@ cp -r skills/repo-glow-up ~/.claude/skills/
 
 - Which personal skills go public as-is, and which get a generic version (my writing style is personal)?
 - One plugin for the whole set, or one per group (build / ship / create / learn)?
-- Name: `agent-skills` is a working title.
