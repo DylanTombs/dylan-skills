@@ -53,6 +53,18 @@ class Check(unittest.TestCase):
         text = GOOD.replace("Does a thing.", "Does <b>a</b> thing.")
         self.assertTrue(any("tags" in e for e in self.check("demo", text)))
 
+    def test_colon_space_breaks_strict_yaml(self):
+        text = GOOD.replace("Does a thing.", "Does a thing: well.")
+        self.assertTrue(any("YAML" in e for e in self.check("demo", text)))
+
+    def test_hash_comment_breaks_strict_yaml(self):
+        text = GOOD.replace("Does a thing.", "Does a thing #1.")
+        self.assertTrue(any("YAML" in e for e in self.check("demo", text)))
+
+    def test_quoted_value_is_fine(self):
+        text = GOOD.replace("Does a thing. Use when asked.", '"Does a thing: well. Use when asked."')
+        self.assertEqual(self.check("demo", text), [])
+
     def test_no_frontmatter(self):
         self.assertTrue(self.check("demo", "# Demo\n"))
 

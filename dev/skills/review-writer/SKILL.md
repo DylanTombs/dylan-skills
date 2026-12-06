@@ -38,7 +38,7 @@ This skill doesn't run a review of its own. It sets **what** a review checks and
 ```
 
 - **Errors** break a convention or a ticket requirement and must be fixed. **Warnings** are likely problems worth discussing. **Suggestions** are optional.
-- Give every finding a `file:line`, the problem and the fix. Order findings by importance within each group.
+- Give every finding a `file:line`, the problem and the fix; a finding about something missing (such as tests) names the file it belongs in. Order findings by importance within each group.
 - Omit empty groups. If there are no findings, the verdict line is the whole review.
 - Leave out anything the formatter or linter fixes, and don't repeat the same finding for each occurrence: list it once, with the other locations.
 

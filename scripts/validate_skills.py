@@ -17,6 +17,7 @@ MAX_DESCRIPTION = 1024
 _NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 _TAG = re.compile(r"<[^>]+>")
 _BLOCK = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+_UNSAFE_PLAIN = re.compile(r": | #|:$")
 
 
 def frontmatter(text: str) -> dict | None:
@@ -39,10 +40,20 @@ def check_name(name: str, folder: str) -> list[str]:
     return errors
 
 
-def check_description(desc: str) -> list[str]:
+def unquote(value: str) -> tuple[str, bool]:
+    """The value without surrounding quotes, and whether it was quoted."""
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+        return value[1:-1], True
+    return value, False
+
+
+def check_description(raw: str) -> list[str]:
+    desc, quoted = unquote(raw)
     if not desc:
         return ["missing description"]
     errors = []
+    if not quoted and _UNSAFE_PLAIN.search(desc):
+        errors.append("description has ': ' or ' #', which strict YAML parsers reject; reword or quote it")
     if len(desc) > MAX_DESCRIPTION:
         errors.append(f"description too long ({len(desc)} > {MAX_DESCRIPTION})")
     if _TAG.search(desc):

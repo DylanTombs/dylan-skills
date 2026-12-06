@@ -1,6 +1,6 @@
 ---
 name: docs-writer
-description: The style and structure for docs Claude writes in a repo (plans, READMEs, CLAUDE.md, ADRs): short, concrete, the same terms as the code, plus templates for plans and contracts. Use whenever Claude writes or edits a plan or project doc. Also the wording base for ticket-writer and pr-writer, which add their own formats. Defers to the repo's own doc rules.
+description: The style and structure for docs Claude writes in a repo (plans, READMEs, CLAUDE.md, ADRs). Short, concrete, the same terms as the code, plus templates for plans and contracts. Use whenever Claude writes or edits a plan or project doc. Also the wording base for ticket-writer and pr-writer, which add their own formats. Defers to the repo's own doc rules.
 ---
 
 # Docs writer

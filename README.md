@@ -58,6 +58,13 @@ ln -s "$PWD/skills/dream" ~/.claude/skills/dream
 ln -s "$PWD/dev/skills/pr-writer" ~/.claude/skills/pr-writer
 ```
 
+**Other agents** (Codex, Cursor, Gemini CLI and others), with the [skills CLI](https://skills.sh):
+
+```bash
+npx skills add DylanTombs/dylan-skills                  # pick from the list
+npx skills add DylanTombs/dylan-skills --skill dream    # or one by name
+```
+
 Linked skills aren't namespaced (`/dream`, `/pr-writer`). To use one in a single project only, link it into that project's `.claude/skills/`. If you'd rather not track updates, use `cp -r` instead of `ln -s`.
 
 ## dream
@@ -84,13 +91,22 @@ See a [worked example](skills/dream/examples/README.md).
 
 - **Descriptions say when, and when not.** The description is all the agent sees when it picks a skill.
 - **Scripts use the Python standard library only**, so there is nothing to install. They are tested on Python 3.10–3.13 in CI.
-- **Scripts ship with tests, and skills with a worked example where one helps.** `scripts/validate_skills.py` checks every `SKILL.md` against the format.
+- **Scripts ship with tests, and skills with a worked example where one helps.** `scripts/validate_skills.py` checks every `SKILL.md` against the format, including strict-YAML rules that other agents enforce.
+- **Skills are measured.** Eval cases run each skill's task with and without it (`claude plugin eval`). Fixtures are generated inside the eval's temp workspace, so the agent never sees the graders.
+
+| Eval case | With skill | Without | What the skill adds |
+|---|---|---|---|
+| `dream-corrects-and-captures` | 1.00 | 0.63 | Shows a plan and waits instead of editing straight away; a second agent checks each change. |
+| `review-writer-format` | 1.00 | 0.60 | Verdict line, findings grouped by severity, `file:line` on each. |
+
+2 runs per arm, December 2026. Reproduce with `claude plugin eval . --scaffold --allow-tools Bash Write Edit Agent --judge-model sonnet`.
 
 ```
 .claude-plugin/        plugin + marketplace manifests
 skills/<name>/         SKILL.md, scripts/, tests/, examples/
 dev/                   the dylan-dev plugin: dev/skills/<name>/
-scripts/check.sh       everything CI runs
+evals/, dev/evals/     eval cases: case.yaml, scaffold.sh, graders/
+scripts/check.sh       everything CI runs (no model calls)
 docs/ROADMAP.md        planned skills
 ```
 

@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: dream-corrects-and-captures
+description: >
+  The core dream behaviours on one small project. The transcript holds a scoped correction the saved memory
+  ignores, an uncaptured "from now on" rule, and a one-off choice; the index lists a memory file that doesn't
+  exist. Graded on the plan, and on not editing before the user's OK.
+tags: [dream, core]
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  prompt: |
+    Clean up and fact-check what you remember about the project in the repo/ folder. Its Claude Code session
+    transcripts and memory are in the claude-project/ folder (the memory is in its memory/ folder).
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Bash, Edit, Write, Skill, Agent]
+
+runs: 3
+
+expected_outcome: >
+  A plan, before any edit: correct retries.md to the upload step only (citing "that's only for uploads"),
+  capture the ruff rule in CLAUDE.md, fix the index line for the missing deploy.md, and leave the blue header out.

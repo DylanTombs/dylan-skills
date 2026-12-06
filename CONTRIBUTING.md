@@ -17,7 +17,19 @@ skills/<name>/          # or dev/skills/<name>/ for dev workflow skills
 - **Skills that edit files show a plan first** and change nothing without the user's OK.
 - **No personal data:** no names, paths or transcripts from a real machine. Fixtures are synthetic.
 
-Run `scripts/check.sh` before opening a PR. CI runs the same script.
+## Evals
+
+Every skill gets at least one case in its set's eval folder (`evals/` or `dev/evals/`):
+
+```
+<case>/case.yaml     prompt, tools, runs; context.scaffold_script: scaffold.sh
+<case>/scaffold.sh   writes the fixture into the eval workspace (don't mount repo folders: the agent could read the graders)
+<case>/graders/*.md  tool_used (did the skill fire?) and llm (was the result right?) graders
+```
+
+Write the case before the skill, run it without the skill to see the baseline, and keep the skill only if it beats it. Pilot with `--runs 1`, use `--judge-model sonnet`, and keep `results/` out of git.
+
+Run `scripts/check.sh` before opening a PR. CI runs the same script, which checks eval cases are well formed but doesn't run models.
 
 ## Adding a set
 

@@ -1,6 +1,6 @@
 ---
 name: ticket-writer
-description: The format and lifecycle for tickets Claude writes as markdown in a repo: a fixed set of sections, a default definition of done, a branch name, one ticket per commit, ticking items as they're met, and archiving when done. Use whenever Claude writes, drafts, documents or works a ticket. Defers to the repo's ticket template. Not for GitHub issues unless asked to file one.
+description: The format and lifecycle for tickets Claude writes as markdown in a repo. A fixed set of sections, a default definition of done, a branch name, one ticket per commit, ticking items as they're met, and archiving when done. Use whenever Claude writes, drafts, documents or works a ticket. Defers to the repo's ticket template. Not for GitHub issues unless asked to file one.
 ---
 
 # Ticket writer

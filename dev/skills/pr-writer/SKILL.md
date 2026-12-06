@@ -1,6 +1,6 @@
 ---
 name: pr-writer
-description: The format for a pull request description Claude writes: an overview a newcomer to that part of the repo can follow, then a technical summary, where to look, decisions to check, links and checks. Use whenever Claude writes or updates a PR description, including when opening a PR. Defers to the repo's PR template. Sets the structure only; it doesn't decide when to open a PR.
+description: The format for a pull request description Claude writes. An overview a newcomer to that part of the repo can follow, then a technical summary, where to look, decisions to check, links and checks. Use whenever Claude writes or updates a PR description, including when opening a PR. Defers to the repo's PR template. Sets the structure only; it doesn't decide when to open a PR.
 ---
 
 # PR writer
