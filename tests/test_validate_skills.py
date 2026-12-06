@@ -1,5 +1,7 @@
+import io
 import sys
 import tempfile
+from contextlib import redirect_stderr, redirect_stdout
 import unittest
 from pathlib import Path
 
@@ -57,8 +59,24 @@ class Check(unittest.TestCase):
 
 class Repo(unittest.TestCase):
     def test_real_repo_is_valid(self):
-        root = Path(__file__).resolve().parents[1] / "skills"
-        self.assertEqual(vs.check_all(root), {})
+        root = Path(__file__).resolve().parents[1]
+        for skills_dir in vs.DEFAULT_DIRS:
+            self.assertEqual(vs.check_all(root / skills_dir), {}, skills_dir)
+
+
+class Main(unittest.TestCase):
+    def test_checks_every_dir_given(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            good, bad = Path(tmp, "a"), Path(tmp, "b")
+            make_skill(good, "demo", GOOD)
+            make_skill(bad, "other", GOOD)
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                self.assertEqual(vs.main([str(good)]), 0)
+                self.assertEqual(vs.main([str(good), str(bad)]), 1)
+
+    def test_missing_dir(self):
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(vs.main(["/nonexistent/skills"]), 2)
 
 
 if __name__ == "__main__":

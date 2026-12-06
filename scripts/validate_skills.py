@@ -5,13 +5,14 @@ Rules: YAML frontmatter with `name` and `description`; name is lowercase
 letters, digits and hyphens (max 64) and matches its folder; description is
 non-empty, at most 1024 chars, with no XML tags. Stdlib only.
 
-Usage: validate_skills.py [SKILLS_DIR]    # exits 1 on any problem
+Usage: validate_skills.py [SKILLS_DIR ...]    # default: skills dev/skills; exits 1 on any problem
 """
 import re
 import sys
 from pathlib import Path
 
 MAX_NAME = 64
+DEFAULT_DIRS = ("skills", "dev/skills")
 MAX_DESCRIPTION = 1024
 _NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 _TAG = re.compile(r"<[^>]+>")
@@ -63,15 +64,17 @@ def check_all(skills_dir: Path) -> dict[str, list[str]]:
 
 def main(argv=None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    skills_dir = Path(args[0]) if args else Path(__file__).resolve().parents[1] / "skills"
-    if not skills_dir.is_dir():
-        print(f"error: not a folder: {skills_dir}", file=sys.stderr)
+    root = Path(__file__).resolve().parents[1]
+    dirs = [Path(a) for a in args] or [root / d for d in DEFAULT_DIRS]
+    missing = [d for d in dirs if not d.is_dir()]
+    if missing:
+        print(f"error: not a folder: {', '.join(map(str, missing))}", file=sys.stderr)
         return 2
-    problems = check_all(skills_dir)
+    problems = {f"{d.name}/{name}": errs for d in dirs for name, errs in check_all(d).items()}
     for name, errors in problems.items():
         for error in errors:
             print(f"{name}: {error}", file=sys.stderr)
-    count = len(list(skills_dir.glob("*/SKILL.md")))
+    count = sum(len(list(d.glob("*/SKILL.md"))) for d in dirs)
     print(f"{count} skill(s) checked, {len(problems)} with problems")
     return 1 if problems else 0
 

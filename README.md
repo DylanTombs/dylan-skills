@@ -8,30 +8,57 @@
 
 A skill is a folder with a `SKILL.md`: a short description that tells the agent *when* to use it, then the instructions, plus optional scripts. The agent reads only the description until a task matches, so skills cost almost no context until they're needed.
 
-## Skills
+## Skill sets
+
+The collection comes in sets. Each set is its own plugin, so you install only what you want.
+
+### Core (`dylan-skills` plugin, in [`skills/`](skills))
 
 | Skill | What it does | Run it |
 |---|---|---|
 | [**dream**](skills/dream/SKILL.md) | Consolidates and fact-checks the agent's memory, `CLAUDE.md`s, rules and skills against what you actually typed in past sessions. | `/dream` |
 
-More are on the way; see the [roadmap](docs/ROADMAP.md).
+### Dev workflow (`dylan-dev` plugin, in [`dev/`](dev/skills))
+
+| Skill | What it does |
+|---|---|
+| [**ticket-writer**](dev/skills/ticket-writer/SKILL.md) | Ticket format and lifecycle: fixed sections, a definition of done, a branch name, one ticket per commit, ticked as you go and archived when done. |
+| [**pr-writer**](dev/skills/pr-writer/SKILL.md) | PR description format: an overview a newcomer can follow, then technical summary, where to look, decisions to check, links and checks. |
+| [**review-writer**](dev/skills/review-writer/SKILL.md) | Shapes the reviews Claude Code makes (including `/code-review`): your conventions to check, then findings by severity with `file:line`, problem and fix. Also checks a ticket's definition of done before commit. |
+| [**tdd**](dev/skills/tdd/SKILL.md) | Test-first process: small named fixtures, fakes over mocks, no real network or models; runs only the relevant tests. |
+| [**docs-writer**](dev/skills/docs-writer/SKILL.md) | Doc style and structure: short, concrete, the code's own terms; plan and contract templates. The wording base for the other writers. |
+
+The `-writer` skills set format and structure for work Claude is already doing; `tdd` sets how tests are written. All defer to a repo's own templates and conventions. More are on the way; see the [roadmap](docs/ROADMAP.md).
 
 ## Install
 
-**The whole set, as a plugin** (Claude Code 2.1.275+):
+**A whole set**, as a plugin (Claude Code 2.1.275+):
+
+| Set | Skills | Install |
+|---|---|---|
+| Core | `dream` | `/plugin install dylan-skills --marketplace DylanTombs/dylan-skills` |
+| Dev workflow | `ticket-writer`, `pr-writer`, `review-writer`, `tdd`, `docs-writer` | `/plugin install dylan-dev --marketplace DylanTombs/dylan-skills` |
+
+On older versions, add the marketplace once, then install sets by name:
 
 ```
-/plugin install dylan-skills --marketplace DylanTombs/dylan-skills
+/plugin marketplace add DylanTombs/dylan-skills
+/plugin install dylan-skills@dylan-skills
+/plugin install dylan-dev@dylan-skills
 ```
 
-On older versions: `/plugin marketplace add DylanTombs/dylan-skills`, then `/plugin install dylan-skills@dylan-skills`. Plugin skills are namespaced, e.g. `/dylan-skills:dream`.
+Plugin skills are namespaced by set, e.g. `/dylan-skills:dream` and `/dylan-dev:review-writer`. `/plugin update` pulls new versions.
 
-**One skill**, linked so `git pull` keeps it up to date:
+**Single skills**: clone once, then link only the ones you want, so `git pull` keeps them up to date:
 
 ```bash
 git clone https://github.com/DylanTombs/dylan-skills.git
-ln -s "$PWD/dylan-skills/skills/dream" ~/.claude/skills/dream
+cd dylan-skills
+ln -s "$PWD/skills/dream" ~/.claude/skills/dream
+ln -s "$PWD/dev/skills/pr-writer" ~/.claude/skills/pr-writer
 ```
+
+Linked skills aren't namespaced (`/dream`, `/pr-writer`). To use one in a single project only, link it into that project's `.claude/skills/`. If you'd rather not track updates, use `cp -r` instead of `ln -s`.
 
 ## dream
 
@@ -57,11 +84,12 @@ See a [worked example](skills/dream/examples/README.md).
 
 - **Descriptions say when, and when not.** The description is all the agent sees when it picks a skill.
 - **Scripts use the Python standard library only**, so there is nothing to install. They are tested on Python 3.10–3.13 in CI.
-- **Each skill ships with tests and a real example.** `scripts/validate_skills.py` checks every `SKILL.md` against the format.
+- **Scripts ship with tests, and skills with a worked example where one helps.** `scripts/validate_skills.py` checks every `SKILL.md` against the format.
 
 ```
 .claude-plugin/        plugin + marketplace manifests
 skills/<name>/         SKILL.md, scripts/, tests/, examples/
+dev/                   the dylan-dev plugin: dev/skills/<name>/
 scripts/check.sh       everything CI runs
 docs/ROADMAP.md        planned skills
 ```

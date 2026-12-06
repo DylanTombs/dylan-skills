@@ -1,0 +1,10 @@
+{
+  "name": "dylan-dev",
+  "version": "0.1.0",
+  "description": "Dylan Tombs's dev workflow skills: tickets, PR descriptions, code review, test-first testing and docs.",
+  "author": { "name": "Dylan Tombs", "url": "https://github.com/DylanTombs" },
+  "homepage": "https://github.com/DylanTombs/dylan-skills",
+  "repository": "https://github.com/DylanTombs/dylan-skills",
+  "license": "MIT",
+  "keywords": ["skills", "tickets", "pull-requests", "code-review", "tdd"]
+}
