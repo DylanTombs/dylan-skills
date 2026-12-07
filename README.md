@@ -28,7 +28,15 @@ The collection comes in sets. Each set is its own plugin, so you install only wh
 | [**tdd**](dev/skills/tdd/SKILL.md) | Test-first process: small named fixtures, fakes over mocks, no real network or models; runs only the relevant tests. |
 | [**docs-writer**](dev/skills/docs-writer/SKILL.md) | Doc style and structure: short, concrete, the code's own terms; plan and contract templates. The wording base for the other writers. |
 
-The `-writer` skills set format and structure for work Claude is already doing; `tdd` sets how tests are written. All defer to a repo's own templates and conventions. More are on the way; see the [roadmap](docs/ROADMAP.md).
+The `-writer` skills set format and structure for work Claude is already doing; `tdd` sets how tests are written. All defer to a repo's own templates and conventions.
+
+### Security (`dylan-security` plugin, in [`security/`](security/skills))
+
+| Skill | What it does | Run it |
+|---|---|---|
+| [**least-privilege**](security/skills/least-privilege/SKILL.md) | Tightens Claude Code permissions to what session transcripts show was used: unused and over-broad rules, uncovered calls, undenied secrets. Proposes settings that still allow every used command, checks that with a script, and says what would start prompting. | `/least-privilege` |
+
+For repo-wide audits, use [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) and [trailofbits/skills](https://github.com/trailofbits/skills); this set covers what they don't. More are on the way; see the [roadmap](docs/ROADMAP.md).
 
 ## Install
 
@@ -38,6 +46,7 @@ The `-writer` skills set format and structure for work Claude is already doing; 
 |---|---|---|
 | Core | `dream` | `/plugin install dylan-skills --marketplace DylanTombs/dylan-skills` |
 | Dev workflow | `ticket-writer`, `pr-writer`, `review-writer`, `tdd`, `docs-writer` | `/plugin install dylan-dev --marketplace DylanTombs/dylan-skills` |
+| Security | `least-privilege` | `/plugin install dylan-security --marketplace DylanTombs/dylan-skills` |
 
 On older versions, add the marketplace once, then install sets by name:
 
@@ -45,6 +54,7 @@ On older versions, add the marketplace once, then install sets by name:
 /plugin marketplace add DylanTombs/dylan-skills
 /plugin install dylan-skills@dylan-skills
 /plugin install dylan-dev@dylan-skills
+/plugin install dylan-security@dylan-skills
 ```
 
 Plugin skills are namespaced by set, e.g. `/dylan-skills:dream` and `/dylan-dev:review-writer`. `/plugin update` pulls new versions.
@@ -98,14 +108,17 @@ See a [worked example](skills/dream/examples/README.md).
 |---|---|---|---|
 | `dream-corrects-and-captures` | 1.00 | 0.63 | Shows a plan and waits instead of editing straight away; a second agent checks each change. |
 | `review-writer-format` | 1.00 | 0.60 | Verdict line, findings grouped by severity, `file:line` on each. |
+| `least-privilege-narrows` | 1.00 | 1.00 | No gain on a small fixture: the agent alone also narrows correctly. |
+| `least-privilege-clean` | 1.00 | 0.67 | Doesn't suggest cutting rules that are in use when permissions are already tight. |
 
-2 runs per arm, December 2026. Reproduce with `claude plugin eval . --scaffold --allow-tools Bash Write Edit Agent --judge-model sonnet`.
+2 runs per arm, December 2026. Reproduce with `claude plugin eval <set> --scaffold --allow-tools Bash Write Edit Agent --judge-model sonnet` for `.`, `dev` or `security`. `least-privilege` earns its keep on real histories (tens of thousands of calls), which the fixtures are too small to show.
 
 ```
 .claude-plugin/        plugin + marketplace manifests
 skills/<name>/         SKILL.md, scripts/, tests/, examples/
-dev/                   the dylan-dev plugin: dev/skills/<name>/
-evals/, dev/evals/     eval cases: case.yaml, scaffold.sh, graders/
+dev/, security/        the dylan-dev and dylan-security plugins: <set>/skills/<name>/
+evals/, <set>/evals/   eval cases: case.yaml, scaffold.sh, graders/
+lib/                   shared script code; each skill ships its own copy
 scripts/check.sh       everything CI runs (no model calls)
 docs/ROADMAP.md        planned skills
 ```

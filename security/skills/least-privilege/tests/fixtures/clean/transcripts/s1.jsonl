@@ -1,0 +1,5 @@
+{"type": "assistant", "timestamp": "2026-11-20T09:00:10Z", "message": {"content": [{"type": "tool_use", "id": "1", "name": "Bash", "input": {"command": "git status"}}]}}
+{"type": "assistant", "timestamp": "2026-11-20T09:00:20Z", "message": {"content": [{"type": "tool_use", "id": "2", "name": "Bash", "input": {"command": "git diff --stat"}}]}}
+{"type": "assistant", "timestamp": "2026-11-20T09:00:30Z", "message": {"content": [{"type": "tool_use", "id": "3", "name": "Bash", "input": {"command": "python3 -m pytest -q"}}]}}
+{"type": "assistant", "timestamp": "2026-11-20T09:00:40Z", "message": {"content": [{"type": "tool_use", "id": "4", "name": "WebFetch", "input": {"url": "https://docs.python.org/3/", "prompt": "x"}}]}}
+{"type": "assistant", "timestamp": "2026-11-20T09:00:50Z", "message": {"content": [{"type": "tool_use", "id": "5", "name": "Read", "input": {"file_path": "src/app.py"}}]}}

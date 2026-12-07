@@ -26,6 +26,16 @@
         "name": "Dylan Tombs"
       },
       "category": "development"
+    },
+    {
+      "name": "dylan-security",
+      "source": "./security",
+      "description": "Security skills: least-privilege (Claude Code permissions tightened to what transcripts show was used).",
+      "version": "0.1.0",
+      "author": {
+        "name": "Dylan Tombs"
+      },
+      "category": "security"
     }
   ]
 }

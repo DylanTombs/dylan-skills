@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Bash(git status)", "Bash(git diff *)", "Bash(python3 -m pytest *)", "WebFetch(domain:docs.python.org)"],
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  }
+}

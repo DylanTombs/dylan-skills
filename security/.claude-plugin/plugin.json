@@ -1,0 +1,10 @@
+{
+  "name": "dylan-security",
+  "version": "0.1.0",
+  "description": "Dylan Tombs's security skills for agents: least-privilege permissions from evidence of what was actually used.",
+  "author": { "name": "Dylan Tombs", "url": "https://github.com/DylanTombs" },
+  "homepage": "https://github.com/DylanTombs/dylan-skills",
+  "repository": "https://github.com/DylanTombs/dylan-skills",
+  "license": "MIT",
+  "keywords": ["skills", "security", "permissions", "least-privilege", "claude-code"]
+}

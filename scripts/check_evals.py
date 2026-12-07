@@ -10,7 +10,7 @@ import re
 import sys
 from pathlib import Path
 
-DEFAULT_DIRS = ("evals", "dev/evals")
+DEFAULT_DIRS = ("evals", "dev/evals", "security/evals")
 SKIP = {"results", "mocks"}
 _SCAFFOLD = re.compile(r"^\s*scaffold_script:\s*['\"]?([^'\"\s#]+)", re.M)
 

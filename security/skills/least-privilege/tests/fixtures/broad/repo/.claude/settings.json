@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "allow": ["Bash(git status)", "Bash(python3 *)", "Bash(curl *)", "WebFetch", "mcp__github", "Read(./src/**)"]
+  }
+}

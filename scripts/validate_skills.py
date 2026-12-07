@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 MAX_NAME = 64
-DEFAULT_DIRS = ("skills", "dev/skills")
+DEFAULT_DIRS = ("skills", "dev/skills", "security/skills")
 MAX_DESCRIPTION = 1024
 _NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 _TAG = re.compile(r"<[^>]+>")

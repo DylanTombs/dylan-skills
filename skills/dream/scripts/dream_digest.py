@@ -17,21 +17,14 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's own folder off the path
+from transcripts import parse_ts, project_slug, records, session_files, transcript_dir  # noqa: E402,F401
+
 STATE_FILE = "memory/.dream-state.json"
 FIRST_RUN_DAYS = 30
 DEFAULT_CONTEXT = 300
 _REMINDER = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 _WRAPPER = re.compile(r"^\s*<(command-|local-command|bash-|task-notification)")
-_NON_ALNUM = re.compile(r"[^A-Za-z0-9]")
-
-
-def project_slug(project: Path) -> str:
-    """Claude Code's folder name for a project: every non-alphanumeric char becomes '-'."""
-    return _NON_ALNUM.sub("-", str(project))
-
-
-def transcript_dir(project: Path, home: Path) -> Path:
-    return home / ".claude" / "projects" / project_slug(project)
 
 
 def user_text(content) -> str:
@@ -50,18 +43,10 @@ def assistant_text(content) -> str:
     return "\n".join(c.get("text", "") for c in content if c.get("type") == "text").strip()
 
 
-def parse_ts(value: str) -> datetime:
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))
-
-
 def exchanges(lines, since: datetime | None, context: int):
     """Yield (timestamp, last assistant text, user message) per typed message."""
     last_reply = ""
-    for raw in lines:
-        try:
-            rec = json.loads(raw)
-        except json.JSONDecodeError:
-            continue
+    for rec in records(lines):
         kind = rec.get("type")
         msg = rec.get("message") or {}
         if kind == "assistant":
@@ -104,10 +89,7 @@ def write_mark(base: Path, now: datetime) -> Path:
 
 
 def print_digest(base: Path, since: datetime | None, context: int) -> None:
-    files = sorted(base.glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
-    if since:
-        files = [p for p in files if datetime.fromtimestamp(p.stat().st_mtime, timezone.utc) >= since]
-    for path in files:
+    for path in session_files(base, since):
         with path.open(errors="replace") as fh:
             rows = list(exchanges(fh, since, context))
         if not rows:
