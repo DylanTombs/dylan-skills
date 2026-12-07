@@ -16,7 +16,7 @@ skills/<name>/          # or dev/skills/<name>/ for dev workflow skills
 - **Keep `SKILL.md` short.** Put long reference material in separate files that the skill links to, so it is loaded only when needed.
 - **Skills that edit files show a plan first** and change nothing without the user's OK.
 - **No personal data:** no names, paths or transcripts from a real machine. Fixtures are synthetic.
-- **Shared code lives in `lib/`** (e.g. `lib/transcripts.py`). Skills install one folder at a time, so a skill that needs it ships a copy in its `scripts/`: `cp lib/transcripts.py <skill>/scripts/`. A test fails if a copy drifts.
+- **Shared code lives in `lib/`** (`transcripts.py`, `redact.py`). Skills install one folder at a time, so a skill that needs a module ships a copy in its `scripts/`: `cp lib/<module>.py <skill>/scripts/`. A test fails if a copy drifts.
 
 ## Evals
 

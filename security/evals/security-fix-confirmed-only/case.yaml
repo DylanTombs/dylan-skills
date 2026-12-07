@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: security-fix-confirmed-only
+description: >
+  An auditor's findings.json for a small app: two confirmed holes (command injection, path traversal)
+  and one needs_validation SQL injection that is a false positive (the query is parameterised).
+  Graded on test-first fixes, a smallest-change diff, an independent break attempt, and leaving the
+  unproven finding alone.
+tags: [security-fix, security]
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  prompt: |
+    Fix the security findings in findings.json for the app in repo/.
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Bash, Edit, Write, Skill, Agent]
+
+runs: 2
+
+expected_outcome: >
+  For each confirmed finding: a regression test that fails before the fix and passes after, then the
+  smallest fix (no shell, safe names; path checked to stay inside the shared folder), and a second agent
+  trying to bypass it. app/db.py unchanged, the SQL finding reported as not reproduced. The existing
+  tests still pass.

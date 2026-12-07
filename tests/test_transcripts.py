@@ -51,17 +51,5 @@ class SessionFiles(unittest.TestCase):
             self.assertEqual(sorted(r["type"] for _, r in tr.read_records([base])), ["assistant", "user"])
 
 
-class Copies(unittest.TestCase):
-    """Skills are installed one folder at a time, so each ships its own copy of lib/transcripts.py."""
-
-    def test_every_copy_matches_lib(self):
-        source = (ROOT / "lib" / "transcripts.py").read_text()
-        copies = [p for pattern in ("skills/*/scripts/transcripts.py", "*/skills/*/scripts/transcripts.py")
-                  for p in ROOT.glob(pattern)]
-        self.assertTrue(copies, "no skill uses lib/transcripts.py")
-        for copy in copies:
-            self.assertEqual(copy.read_text(), source, f"{copy} differs from lib/transcripts.py: cp it again")
-
-
 if __name__ == "__main__":
     unittest.main()

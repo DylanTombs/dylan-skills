@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from rules import Call, broad_reason, is_read_only, matches, parse_rule, redact, split_command, suggest  # noqa: E402
+from rules import Call, broad_reason, is_read_only, matches, parse_rule, split_command, suggest  # noqa: E402
 
 PROJECT = Path("/work/app")
 HOME = Path("/home/me")
@@ -170,25 +170,6 @@ class ReadOnly(unittest.TestCase):
         for command in ("cat a > b", "echo x >> log", "find . -delete", "find . -exec rm {} +", "sed -i s/a/b/ f",
                         "rm -rf x", "git push", "python3 x.py"):
             self.assertFalse(is_read_only(command), command)
-
-
-class Redact(unittest.TestCase):
-    def test_masks_secret_assignments_and_flags(self):
-        self.assertEqual(redact("API_KEY=abc123 npm test"), "API_KEY=*** npm test")
-        self.assertEqual(redact("export GITHUB_TOKEN='x y'"), "export GITHUB_TOKEN=***")
-        self.assertEqual(redact("curl -H 'Authorization: Bearer abc.def' x"), "curl -H 'Authorization: Bearer *** x")
-        self.assertEqual(redact("mysql --password=hunter2 db"), "mysql --password=*** db")
-
-    def test_masks_long_tokens(self):
-        self.assertEqual(redact("gh auth login --with-token ghp_" + "a1" * 18), "gh auth login --with-token ***")
-
-    def test_long_tool_names_are_not_tokens(self):
-        self.assertEqual(redact("mcp__claude_ai_Notion__notion-search"), "mcp__claude_ai_Notion__notion-search")
-
-    def test_leaves_ordinary_commands(self):
-        for command in ("git commit -m 'fix: parse empty lines'", "python3 -m pytest tests/test_app.py -q",
-                        "WebFetch(domain:docs.python.org)"):
-            self.assertEqual(redact(command), command)
 
 
 if __name__ == "__main__":

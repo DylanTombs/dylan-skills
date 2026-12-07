@@ -1,0 +1,22 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [{
+    "tool": {"driver": {"name": "semgrep", "rules": [
+      {"id": "python.lang.security.subprocess-shell-true", "shortDescription": {"text": "subprocess with shell=True"},
+       "properties": {"security-severity": "8.1"}},
+      {"id": "python.lang.best-practice.open-never-closed", "shortDescription": {"text": "File not closed"}}
+    ]}},
+    "results": [
+      {"ruleId": "python.lang.security.subprocess-shell-true", "level": "error",
+       "message": {"text": "Found subprocess call with shell=True and a formatted string."},
+       "locations": [{"physicalLocation": {"artifactLocation": {"uri": "app/export.py"}, "region": {"startLine": 7}}}]},
+      {"ruleId": "python.lang.best-practice.open-never-closed", "level": "note",
+       "message": {"text": "File handle never closed."},
+       "locations": [{"physicalLocation": {"artifactLocation": {"uri": "app/files.py"}, "region": {"startLine": 8}}}]},
+      {"ruleId": "python.lang.security.subprocess-shell-true", "level": "error",
+       "message": {"text": "Suppressed in review."}, "suppressions": [{"kind": "inSource"}],
+       "locations": [{"physicalLocation": {"artifactLocation": {"uri": "scripts/dev.py"}, "region": {"startLine": 2}}}]}
+    ]
+  }]
+}

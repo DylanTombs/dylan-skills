@@ -35,6 +35,7 @@ The `-writer` skills set format and structure for work Claude is already doing; 
 | Skill | What it does | Run it |
 |---|---|---|
 | [**least-privilege**](security/skills/least-privilege/SKILL.md) | Tightens Claude Code permissions to what session transcripts show was used: unused and over-broad rules, uncovered calls, undenied secrets. Proposes settings that still allow every used command, checks that with a script, and says what would start prompting. | `/least-privilege` |
+| [**security-fix**](security/skills/security-fix/SKILL.md) | Fixes findings from Cloudflare's audit skill, SARIF scanners or `/security-review`, one at a time: a regression test that shows the exploit, the smallest root-cause fix, then a fresh agent that tries to break it. Unproven findings are reported, not "fixed". | `/security-fix` |
 
 For repo-wide audits, use [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) and [trailofbits/skills](https://github.com/trailofbits/skills); this set covers what they don't. More are on the way; see the [roadmap](docs/ROADMAP.md).
 
@@ -46,7 +47,7 @@ For repo-wide audits, use [cloudflare/security-audit-skill](https://github.com/c
 |---|---|---|
 | Core | `dream` | `/plugin install dylan-skills --marketplace DylanTombs/dylan-skills` |
 | Dev workflow | `ticket-writer`, `pr-writer`, `review-writer`, `tdd`, `docs-writer` | `/plugin install dylan-dev --marketplace DylanTombs/dylan-skills` |
-| Security | `least-privilege` | `/plugin install dylan-security --marketplace DylanTombs/dylan-skills` |
+| Security | `least-privilege`, `security-fix` | `/plugin install dylan-security --marketplace DylanTombs/dylan-skills` |
 
 On older versions, add the marketplace once, then install sets by name:
 
@@ -110,6 +111,7 @@ See a [worked example](skills/dream/examples/README.md).
 | `review-writer-format` | 1.00 | 0.60 | Verdict line, findings grouped by severity, `file:line` on each. |
 | `least-privilege-narrows` | 1.00 | 1.00 | No gain on a small fixture: the agent alone also narrows correctly. |
 | `least-privilege-clean` | 1.00 | 0.67 | Doesn't suggest cutting rules that are in use when permissions are already tight. |
+| `security-fix-confirmed-only` | 0.94 | 0.63 | Shows each exploit with a failing test before fixing; a second agent tries to break each fix. Both arms fix the holes and leave the false positive alone. |
 
 2 runs per arm, December 2026. Reproduce with `claude plugin eval <set> --scaffold --allow-tools Bash Write Edit Agent --judge-model sonnet` for `.`, `dev` or `security`. `least-privilege` earns its keep on real histories (tens of thousands of calls), which the fixtures are too small to show.
 

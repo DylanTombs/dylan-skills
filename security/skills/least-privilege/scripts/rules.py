@@ -15,6 +15,8 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 from urllib.parse import urlparse
 
+from redact import redact  # noqa: F401  (re-exported for usage.py)
+
 EDIT_TOOLS = frozenset({"Edit", "Write", "NotebookEdit", "MultiEdit"})
 READ_TOOLS = frozenset({"Read"})
 PATH_TOOLS = EDIT_TOOLS | READ_TOOLS
@@ -45,10 +47,6 @@ READ_ONLY = frozenset({
 READ_ONLY_GIT = frozenset({"status", "diff", "log", "show", "branch", "rev-parse", "ls-files", "blame", "remote"})
 _SAFE_REDIRECT = re.compile(r"\d?>&\d|&?\d?>>?\s*/dev/null")
 _WRITE_REDIRECT = re.compile(r">")
-_SECRET_ASSIGN = re.compile(
-    r"([A-Za-z0-9_-]*(?:key|token|secret|passw(?:or)?d|credential|auth)[A-Za-z0-9_]*)=('[^']*'|\"[^\"]*\"|\S+)", re.I)
-_BEARER = re.compile(r"(Bearer|Basic|token)\s+\S+", re.I)
-_LONG_TOKEN = re.compile(r"(?<![A-Za-z0-9_/.-])(?=[A-Za-z_-]*\d)[A-Za-z0-9_-]{32,}(?![A-Za-z0-9_/.-])")
 
 
 @dataclass(frozen=True)
@@ -62,13 +60,6 @@ class Rule:
     tool: str
     spec: str | None
     text: str
-
-
-def redact(text: str) -> str:
-    """Mask secret-looking values before anything is printed: NAME=..., Bearer ..., long tokens."""
-    text = _SECRET_ASSIGN.sub(lambda m: f"{m.group(1)}=***", text)
-    text = _BEARER.sub(lambda m: f"{m.group(1)} ***", text)
-    return _LONG_TOKEN.sub("***", text)
 
 
 def parse_rule(text: str) -> Rule:
