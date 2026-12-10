@@ -30,7 +30,7 @@
     {
       "name": "dylan-security",
       "source": "./security",
-      "description": "Security skills: least-privilege (permissions tightened to what was used) and security-fix (test-first fixes for audit findings, with a break attempt).",
+      "description": "Security skills: least-privilege (permissions tightened to what was used) security-fix (test-first fixes for audit findings, with a break attempt) and agent-drift (catches changes to installed skills, plugins, hooks and MCP tools).",
       "version": "0.1.0",
       "author": {
         "name": "Dylan Tombs"

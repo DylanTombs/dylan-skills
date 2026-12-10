@@ -1,7 +1,7 @@
 {
   "name": "dylan-security",
   "version": "0.1.0",
-  "description": "Dylan Tombs's security skills for agents: least-privilege permissions from evidence of use, and test-first fixes for audit findings.",
+  "description": "Dylan Tombs's security skills for agents: least-privilege permissions from evidence of use, test-first fixes for audit findings, and a lockfile that catches changes to the agent's own tools.",
   "author": {
     "name": "Dylan Tombs",
     "url": "https://github.com/DylanTombs"
@@ -16,6 +16,8 @@
     "least-privilege",
     "claude-code",
     "remediation",
-    "sarif"
+    "sarif",
+    "supply-chain",
+    "mcp"
   ]
 }
